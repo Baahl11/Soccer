@@ -1,39 +1,41 @@
 {
   "status": "CAPTURED_RESEARCH_ONLY",
-  "generated_at_utc": "2026-12-01T11:53:21.533405+00:00",
-  "candidate_fixtures": 164,
-  "negative_cache_deferred_fixtures": 162,
+  "generated_at_utc": "2026-12-01T12:40:16.345759+00:00",
+  "candidate_fixtures": 181,
+  "negative_cache_deferred_fixtures": 140,
   "negative_cache_policy": "SOURCE_MISSING_OR_SAMPLE_SMALL_8H_RETRY_NO_MODEL",
   "selection_policy": "NEAR_KICKOFF_THEN_UNTRIED_THEN_EXPIRED_RETRIES;DIVERSE_LEAGUES;NO_BETS",
-  "previously_negative_eligible": 17,
+  "previously_negative_eligible": 32,
   "attempted_fixtures": 18,
-  "new_frozen_pregame_models": 6,
-  "eligible_fixture_ids": 430,
+  "new_frozen_pregame_models": 4,
+  "eligible_fixture_ids": 424,
   "league_coverage_report": [
     {
       "league": "Copa del Rey",
       "competition_id": 143,
-      "eligible": 19,
-      "attempted": 0,
+      "eligible": 22,
+      "attempted": 3,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 3,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 7,
-      "unattempted": 12,
-      "failure_reasons": {}
+      "deferred_due_to_missing_source": 5,
+      "unattempted": 14,
+      "failure_reasons": {
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 3
+      }
     },
     {
       "league": "Türkiye Kupası",
       "competition_id": 206,
       "eligible": 17,
-      "attempted": 2,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 2,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 11,
-      "unattempted": 4,
+      "deferred_due_to_missing_source": 13,
+      "unattempted": 3,
       "failure_reasons": {
-        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 2
+        "AWAY_VERIFIED_SEASON_SPLITS_MISSING": 1
       }
     },
     {
@@ -63,40 +65,69 @@
     {
       "league": "Friendlies Women",
       "competition_id": 666,
-      "eligible": 12,
+      "eligible": 11,
       "attempted": 1,
       "modeled_limited": 0,
       "missing_or_insufficient": 1,
       "already_frozen": 1,
-      "deferred_due_to_missing_source": 10,
+      "deferred_due_to_missing_source": 9,
       "unattempted": 0,
       "failure_reasons": {
-        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
       }
     },
     {
       "league": "World Cup - Women - Qualification Europe",
       "competition_id": 880,
       "eligible": 11,
+      "attempted": 1,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 1,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 7,
+      "unattempted": 3,
+      "failure_reasons": {
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
+      }
+    },
+    {
+      "league": "Premier League",
+      "competition_id": 39,
+      "eligible": 9,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 1,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 8,
+      "failure_reasons": {}
+    },
+    {
+      "league": "KNVB Beker",
+      "competition_id": 90,
+      "eligible": 9,
       "attempted": 0,
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 10,
-      "unattempted": 1,
+      "deferred_due_to_missing_source": 2,
+      "unattempted": 7,
       "failure_reasons": {}
     },
     {
       "league": "Cupa României",
       "competition_id": 285,
       "eligible": 9,
-      "attempted": 0,
+      "attempted": 3,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 3,
       "already_frozen": 0,
       "deferred_due_to_missing_source": 3,
-      "unattempted": 6,
-      "failure_reasons": {}
+      "unattempted": 3,
+      "failure_reasons": {
+        "AWAY_VERIFIED_SEASON_SPLITS_MISSING": 1,
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 2
+      }
     },
     {
       "league": "DFB Pokal",
@@ -111,20 +142,6 @@
       "failure_reasons": {}
     },
     {
-      "league": "KNVB Beker",
-      "competition_id": 90,
-      "eligible": 8,
-      "attempted": 1,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 1,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 5,
-      "unattempted": 2,
-      "failure_reasons": {
-        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
-      }
-    },
-    {
       "league": "Cup",
       "competition_id": 199,
       "eligible": 8,
@@ -134,6 +151,18 @@
       "already_frozen": 0,
       "deferred_due_to_missing_source": 0,
       "unattempted": 8,
+      "failure_reasons": {}
+    },
+    {
+      "league": "Campionato",
+      "competition_id": 404,
+      "eligible": 8,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 1,
+      "deferred_due_to_missing_source": 2,
+      "unattempted": 5,
       "failure_reasons": {}
     },
     {
@@ -176,13 +205,15 @@
       "league": "Schweizer Cup",
       "competition_id": 209,
       "eligible": 7,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
+      "deferred_due_to_missing_source": 0,
       "unattempted": 6,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "Elite One",
@@ -197,18 +228,6 @@
       "failure_reasons": {}
     },
     {
-      "league": "Premier League",
-      "competition_id": 585,
-      "eligible": 7,
-      "attempted": 1,
-      "modeled_limited": 1,
-      "missing_or_insufficient": 0,
-      "already_frozen": 4,
-      "deferred_due_to_missing_source": 1,
-      "unattempted": 1,
-      "failure_reasons": {}
-    },
-    {
       "league": "FA Trophy",
       "competition_id": 821,
       "eligible": 7,
@@ -216,8 +235,8 @@
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 2,
-      "unattempted": 5,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 7,
       "failure_reasons": {}
     },
     {
@@ -248,10 +267,10 @@
       "league": "1st Division",
       "competition_id": 311,
       "eligible": 6,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 5,
+      "already_frozen": 6,
       "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
@@ -275,9 +294,9 @@
       "attempted": 1,
       "modeled_limited": 1,
       "missing_or_insufficient": 0,
-      "already_frozen": 2,
+      "already_frozen": 3,
       "deferred_due_to_missing_source": 2,
-      "unattempted": 1,
+      "unattempted": 0,
       "failure_reasons": {}
     },
     {
@@ -287,21 +306,9 @@
       "attempted": 1,
       "modeled_limited": 1,
       "missing_or_insufficient": 0,
-      "already_frozen": 1,
+      "already_frozen": 2,
       "deferred_due_to_missing_source": 0,
-      "unattempted": 4,
-      "failure_reasons": {}
-    },
-    {
-      "league": "World Cup - U17",
-      "competition_id": 587,
-      "eligible": 6,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 6,
-      "unattempted": 0,
+      "unattempted": 3,
       "failure_reasons": {}
     },
     {
@@ -309,48 +316,28 @@
       "competition_id": 694,
       "eligible": 6,
       "attempted": 1,
-      "modeled_limited": 1,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 0,
-      "unattempted": 5,
-      "failure_reasons": {}
-    },
-    {
-      "league": "Coppa Italia Primavera",
-      "competition_id": 704,
-      "eligible": 6,
-      "attempted": 0,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 2,
+      "missing_or_insufficient": 1,
+      "already_frozen": 1,
+      "deferred_due_to_missing_source": 0,
       "unattempted": 4,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
+      }
     },
     {
       "league": "League Cup",
       "competition_id": 895,
       "eligible": 6,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
       "deferred_due_to_missing_source": 1,
-      "unattempted": 5,
-      "failure_reasons": {}
-    },
-    {
-      "league": "Premier League",
-      "competition_id": 39,
-      "eligible": 5,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 1,
-      "deferred_due_to_missing_source": 0,
       "unattempted": 4,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "Premijer Liga",
@@ -389,46 +376,28 @@
       "failure_reasons": {}
     },
     {
-      "league": "Ligue 1",
-      "competition_id": 424,
-      "eligible": 5,
-      "attempted": 1,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 1,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 3,
-      "unattempted": 1,
-      "failure_reasons": {
-        "AWAY_VERIFIED_SEASON_SPLITS_MISSING": 1
-      }
-    },
-    {
       "league": "Gamma Ethniki - Group 2",
       "competition_id": 577,
       "eligible": 5,
-      "attempted": 1,
+      "attempted": 0,
       "modeled_limited": 0,
-      "missing_or_insufficient": 1,
+      "missing_or_insufficient": 0,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 4,
+      "deferred_due_to_missing_source": 5,
       "unattempted": 0,
-      "failure_reasons": {
-        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
-      }
+      "failure_reasons": {}
     },
     {
       "league": "Gamma Ethniki - Group 3",
       "competition_id": 578,
       "eligible": 5,
-      "attempted": 1,
+      "attempted": 0,
       "modeled_limited": 0,
-      "missing_or_insufficient": 1,
+      "missing_or_insufficient": 0,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 4,
+      "deferred_due_to_missing_source": 5,
       "unattempted": 0,
-      "failure_reasons": {
-        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
-      }
+      "failure_reasons": {}
     },
     {
       "league": "Gamma Ethniki - Group 4",
@@ -438,8 +407,8 @@
       "modeled_limited": 0,
       "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 3,
-      "unattempted": 1,
+      "deferred_due_to_missing_source": 4,
+      "unattempted": 0,
       "failure_reasons": {
         "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
       }
@@ -448,15 +417,13 @@
       "league": "Gamma Ethniki - Group 5",
       "competition_id": 580,
       "eligible": 5,
-      "attempted": 1,
+      "attempted": 0,
       "modeled_limited": 0,
-      "missing_or_insufficient": 1,
+      "missing_or_insufficient": 0,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 4,
+      "deferred_due_to_missing_source": 5,
       "unattempted": 0,
-      "failure_reasons": {
-        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
-      }
+      "failure_reasons": {}
     },
     {
       "league": "Gamma Ethniki - Group 8",
@@ -465,9 +432,21 @@
       "attempted": 1,
       "modeled_limited": 1,
       "missing_or_insufficient": 0,
-      "already_frozen": 2,
+      "already_frozen": 3,
       "deferred_due_to_missing_source": 0,
-      "unattempted": 2,
+      "unattempted": 1,
+      "failure_reasons": {}
+    },
+    {
+      "league": "World Cup - U17",
+      "competition_id": 587,
+      "eligible": 5,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 5,
+      "unattempted": 0,
       "failure_reasons": {}
     },
     {
@@ -478,8 +457,8 @@
       "modeled_limited": 0,
       "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
-      "unattempted": 3,
+      "deferred_due_to_missing_source": 2,
+      "unattempted": 2,
       "failure_reasons": {
         "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
       }
@@ -497,15 +476,15 @@
       "failure_reasons": {}
     },
     {
-      "league": "Professional Development League",
-      "competition_id": 703,
+      "league": "Coppa Italia Primavera",
+      "competition_id": 704,
       "eligible": 5,
       "attempted": 0,
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 1,
-      "deferred_due_to_missing_source": 4,
-      "unattempted": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 1,
+      "unattempted": 4,
       "failure_reasons": {}
     },
     {
@@ -516,8 +495,20 @@
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
       "already_frozen": 0,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 5,
+      "failure_reasons": {}
+    },
+    {
+      "league": "Cup",
+      "competition_id": 108,
+      "eligible": 4,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
       "deferred_due_to_missing_source": 1,
-      "unattempted": 4,
+      "unattempted": 3,
       "failure_reasons": {}
     },
     {
@@ -557,14 +548,14 @@
       "failure_reasons": {}
     },
     {
-      "league": "Sudani Premier League",
-      "competition_id": 402,
+      "league": "Premier League",
+      "competition_id": 585,
       "eligible": 4,
-      "attempted": 0,
-      "modeled_limited": 0,
+      "attempted": 1,
+      "modeled_limited": 1,
       "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 4,
+      "already_frozen": 3,
+      "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
     },
@@ -593,18 +584,6 @@
       "failure_reasons": {}
     },
     {
-      "league": "Cup",
-      "competition_id": 108,
-      "eligible": 3,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
-      "unattempted": 2,
-      "failure_reasons": {}
-    },
-    {
       "league": "DBU Pokalen",
       "competition_id": 121,
       "eligible": 3,
@@ -612,20 +591,8 @@
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 2,
-      "unattempted": 1,
-      "failure_reasons": {}
-    },
-    {
-      "league": "Ligue 1",
-      "competition_id": 186,
-      "eligible": 3,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 3,
-      "unattempted": 0,
+      "deferred_due_to_missing_source": 1,
+      "unattempted": 2,
       "failure_reasons": {}
     },
     {
@@ -656,37 +623,23 @@
       "league": "Super League",
       "competition_id": 400,
       "eligible": 3,
-      "attempted": 1,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 1,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 2,
-      "unattempted": 0,
-      "failure_reasons": {
-        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
-      }
-    },
-    {
-      "league": "Campionato",
-      "competition_id": 404,
-      "eligible": 3,
       "attempted": 0,
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 1,
-      "deferred_due_to_missing_source": 2,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 3,
       "unattempted": 0,
       "failure_reasons": {}
     },
     {
-      "league": "U19 Bundesliga",
-      "competition_id": 488,
+      "league": "Ligue 1",
+      "competition_id": 424,
       "eligible": 3,
       "attempted": 0,
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 1,
-      "deferred_due_to_missing_source": 1,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 2,
       "unattempted": 1,
       "failure_reasons": {}
     },
@@ -763,6 +716,42 @@
       "failure_reasons": {}
     },
     {
+      "league": "Segunda Liga",
+      "competition_id": 95,
+      "eligible": 2,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 2,
+      "failure_reasons": {}
+    },
+    {
+      "league": "Coppa Italia",
+      "competition_id": 137,
+      "eligible": 2,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 1,
+      "unattempted": 1,
+      "failure_reasons": {}
+    },
+    {
+      "league": "La Liga",
+      "competition_id": 140,
+      "eligible": 2,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 2,
+      "failure_reasons": {}
+    },
+    {
       "league": "Championship",
       "competition_id": 180,
       "eligible": 2,
@@ -771,6 +760,18 @@
       "missing_or_insufficient": 0,
       "already_frozen": 2,
       "deferred_due_to_missing_source": 0,
+      "unattempted": 0,
+      "failure_reasons": {}
+    },
+    {
+      "league": "Ligue 1",
+      "competition_id": 186,
+      "eligible": 2,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 2,
       "unattempted": 0,
       "failure_reasons": {}
     },
@@ -795,18 +796,6 @@
       "missing_or_insufficient": 0,
       "already_frozen": 0,
       "deferred_due_to_missing_source": 2,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
-      "league": "Azadegan League",
-      "competition_id": 291,
-      "eligible": 2,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 2,
-      "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
     },
@@ -847,6 +836,18 @@
       "failure_reasons": {}
     },
     {
+      "league": "Sudani Premier League",
+      "competition_id": 402,
+      "eligible": 2,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 2,
+      "unattempted": 0,
+      "failure_reasons": {}
+    },
+    {
       "league": "National Soccer League",
       "competition_id": 405,
       "eligible": 2,
@@ -859,8 +860,8 @@
       "failure_reasons": {}
     },
     {
-      "league": "Premier League",
-      "competition_id": 584,
+      "league": "U19 Bundesliga",
+      "competition_id": 488,
       "eligible": 2,
       "attempted": 0,
       "modeled_limited": 0,
@@ -879,18 +880,6 @@
       "missing_or_insufficient": 0,
       "already_frozen": 2,
       "deferred_due_to_missing_source": 0,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
-      "league": "Ligue 1",
-      "competition_id": 844,
-      "eligible": 2,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 2,
       "unattempted": 0,
       "failure_reasons": {}
     },
@@ -938,8 +927,8 @@
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
-      "unattempted": 0,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 1,
       "failure_reasons": {}
     },
     {
@@ -991,18 +980,6 @@
       "failure_reasons": {}
     },
     {
-      "league": "Segunda Liga",
-      "competition_id": 95,
-      "eligible": 1,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 0,
-      "unattempted": 1,
-      "failure_reasons": {}
-    },
-    {
       "league": "II Liga - East",
       "competition_id": 109,
       "eligible": 1,
@@ -1039,30 +1016,6 @@
       "failure_reasons": {}
     },
     {
-      "league": "Coppa Italia",
-      "competition_id": 137,
-      "eligible": 1,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
-      "league": "La Liga",
-      "competition_id": 140,
-      "eligible": 1,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 0,
-      "unattempted": 1,
-      "failure_reasons": {}
-    },
-    {
       "league": "First League",
       "competition_id": 172,
       "eligible": 1,
@@ -1087,18 +1040,6 @@
       "failure_reasons": {}
     },
     {
-      "league": "Ligue 2",
-      "competition_id": 187,
-      "eligible": 1,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
       "league": "Cup",
       "competition_id": 212,
       "eligible": 1,
@@ -1114,15 +1055,13 @@
       "league": "Persian Gulf Pro League",
       "competition_id": 290,
       "eligible": 1,
-      "attempted": 1,
+      "attempted": 0,
       "modeled_limited": 0,
-      "missing_or_insufficient": 1,
+      "missing_or_insufficient": 0,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 0,
+      "deferred_due_to_missing_source": 1,
       "unattempted": 0,
-      "failure_reasons": {
-        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
-      }
+      "failure_reasons": {}
     },
     {
       "league": "Division 1",
@@ -1133,18 +1072,6 @@
       "missing_or_insufficient": 0,
       "already_frozen": 1,
       "deferred_due_to_missing_source": 0,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
-      "league": "I-League",
-      "competition_id": 324,
-      "eligible": 1,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
       "unattempted": 0,
       "failure_reasons": {}
     },
@@ -1305,8 +1232,20 @@
       "failure_reasons": {}
     },
     {
-      "league": "U21 Divisie 1",
-      "competition_id": 675,
+      "league": "Premier League",
+      "competition_id": 584,
+      "eligible": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 1,
+      "failure_reasons": {}
+    },
+    {
+      "league": "Cup",
+      "competition_id": 680,
       "eligible": 1,
       "attempted": 0,
       "modeled_limited": 0,
@@ -1317,8 +1256,8 @@
       "failure_reasons": {}
     },
     {
-      "league": "Cup",
-      "competition_id": 680,
+      "league": "Professional Development League",
+      "competition_id": 703,
       "eligible": 1,
       "attempted": 0,
       "modeled_limited": 0,
@@ -1365,14 +1304,26 @@
       "failure_reasons": {}
     },
     {
-      "league": "LFA First Division",
-      "competition_id": 760,
+      "league": "Premier Division",
+      "competition_id": 758,
       "eligible": 1,
       "attempted": 0,
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 1,
+      "already_frozen": 0,
       "deferred_due_to_missing_source": 0,
+      "unattempted": 1,
+      "failure_reasons": {}
+    },
+    {
+      "league": "Ligue 1",
+      "competition_id": 844,
+      "eligible": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 1,
       "unattempted": 0,
       "failure_reasons": {}
     },
@@ -1384,8 +1335,8 @@
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
-      "unattempted": 0,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 1,
       "failure_reasons": {}
     },
     {
@@ -1425,79 +1376,89 @@
       "failure_reasons": {}
     }
   ],
-  "league_coverage_report_total_leagues": 116,
+  "league_coverage_report_total_leagues": 112,
   "league_coverage_report_truncated": false,
   "league_coverage_report_scope": "THIS_CAPTURE_TWO_DATE_WINDOW_ONLY",
   "season_split_cache_hits": 0,
   "season_split_cache_hits_from_original_frozen": 0,
   "season_split_cache_hits_same_capture": 0,
-  "season_split_cache_misses": 32,
-  "season_split_cache_new_entries": 3,
+  "season_split_cache_misses": 29,
+  "season_split_cache_new_entries": 2,
   "season_split_cache_new_public_cache_files_created": 0,
   "excluded": [
     {
-      "fixture_id": 1649099,
-      "status": "NOT_MODELED",
-      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
-    },
-    {
-      "fixture_id": 1648201,
-      "status": "NOT_MODELED",
-      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
-    },
-    {
-      "fixture_id": 1649092,
-      "status": "NOT_MODELED",
-      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
-    },
-    {
-      "fixture_id": 1620077,
-      "status": "NOT_MODELED",
-      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
-    },
-    {
-      "fixture_id": 1620220,
-      "status": "NOT_MODELED",
-      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
-    },
-    {
-      "fixture_id": 1620329,
-      "status": "NOT_MODELED",
-      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
-    },
-    {
-      "fixture_id": 1620440,
-      "status": "NOT_MODELED",
-      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
-    },
-    {
-      "fixture_id": 1630663,
-      "status": "NOT_MODELED",
-      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
-    },
-    {
-      "fixture_id": 1642657,
-      "status": "NOT_MODELED",
-      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
-    },
-    {
-      "fixture_id": 1644937,
+      "fixture_id": 1632280,
       "status": "NOT_MODELED",
       "reason": "AWAY_VERIFIED_SEASON_SPLITS_MISSING"
     },
     {
-      "fixture_id": 1649602,
+      "fixture_id": 1640305,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1646042,
       "status": "NOT_MODELED",
       "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
     },
     {
-      "fixture_id": 1653467,
+      "fixture_id": 1646668,
       "status": "NOT_MODELED",
       "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1651659,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1647630,
+      "status": "NOT_MODELED",
+      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1632282,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1632284,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1651677,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1651669,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1649105,
+      "status": "NOT_MODELED",
+      "reason": "AWAY_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1620330,
+      "status": "NOT_MODELED",
+      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1642658,
+      "status": "NOT_MODELED",
+      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1642777,
+      "status": "NOT_MODELED",
+      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
     }
   ],
-  "provider_requests_added": 34,
-  "daily_remaining_reported": 5795,
+  "provider_requests_added": 31,
+  "daily_remaining_reported": 5764,
   "postgres_write_queries": 0,
   "provider_odds_requests_added": 0,
   "retroactive_pregame_signals_created": false,
