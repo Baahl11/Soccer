@@ -1,26 +1,28 @@
 {
-  "status": "CAPTURED_RESEARCH_ONLY",
-  "generated_at_utc": "2026-12-02T13:30:59.321868+00:00",
+  "status": "NO_NEW_VALID_PREGAME_MODELS",
+  "generated_at_utc": "2026-12-02T13:53:59.072598+00:00",
   "candidate_fixtures": 3,
-  "negative_cache_deferred_fixtures": 162,
+  "negative_cache_deferred_fixtures": 155,
   "negative_cache_policy": "SOURCE_MISSING_OR_SAMPLE_SMALL_8H_RETRY_NO_MODEL",
   "selection_policy": "NEAR_KICKOFF_THEN_UNTRIED_THEN_EXPIRED_RETRIES;DIVERSE_LEAGUES;NO_BETS",
-  "previously_negative_eligible": 0,
+  "previously_negative_eligible": 3,
   "attempted_fixtures": 3,
-  "new_frozen_pregame_models": 3,
-  "eligible_fixture_ids": 280,
+  "new_frozen_pregame_models": 0,
+  "eligible_fixture_ids": 276,
   "league_coverage_report": [
     {
       "league": "Copa del Rey",
       "competition_id": 143,
       "eligible": 18,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 18,
+      "deferred_due_to_missing_source": 17,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "Serie A",
@@ -179,28 +181,18 @@
       "failure_reasons": {}
     },
     {
-      "league": "Elite One",
-      "competition_id": 411,
-      "eligible": 6,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 6,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
       "league": "League Cup",
       "competition_id": 895,
       "eligible": 6,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 6,
+      "deferred_due_to_missing_source": 5,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "Campionato",
@@ -215,8 +207,8 @@
       "failure_reasons": {}
     },
     {
-      "league": "Cup",
-      "competition_id": 732,
+      "league": "Elite One",
+      "competition_id": 411,
       "eligible": 5,
       "attempted": 0,
       "modeled_limited": 0,
@@ -530,10 +522,10 @@
       "league": "Copa Chile",
       "competition_id": 267,
       "eligible": 2,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 1,
+      "already_frozen": 2,
       "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
@@ -578,10 +570,10 @@
       "league": "Liga Nacional",
       "competition_id": 339,
       "eligible": 2,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 1,
+      "already_frozen": 2,
       "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
@@ -683,6 +675,18 @@
       "failure_reasons": {}
     },
     {
+      "league": "Cup",
+      "competition_id": 732,
+      "eligible": 2,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 2,
+      "unattempted": 0,
+      "failure_reasons": {}
+    },
+    {
       "league": "World Cup - Women - Qualification Concacaf",
       "competition_id": 927,
       "eligible": 2,
@@ -758,13 +762,15 @@
       "league": "Premier League",
       "competition_id": 116,
       "eligible": 1,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
+      "deferred_due_to_missing_source": 0,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "AWAY_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "Copa Argentina",
@@ -1106,10 +1112,10 @@
       "league": "Reserve League",
       "competition_id": 906,
       "eligible": 1,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 0,
+      "already_frozen": 1,
       "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
@@ -1157,12 +1163,28 @@
   "season_split_cache_hits": 0,
   "season_split_cache_hits_from_original_frozen": 0,
   "season_split_cache_hits_same_capture": 0,
-  "season_split_cache_misses": 6,
-  "season_split_cache_new_entries": 2,
+  "season_split_cache_misses": 4,
+  "season_split_cache_new_entries": 1,
   "season_split_cache_new_public_cache_files_created": 0,
-  "excluded": [],
-  "provider_requests_added": 8,
-  "daily_remaining_reported": 5355,
+  "excluded": [
+    {
+      "fixture_id": 1640306,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1653471,
+      "status": "NOT_MODELED",
+      "reason": "AWAY_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1651680,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    }
+  ],
+  "provider_requests_added": 6,
+  "daily_remaining_reported": 5349,
   "postgres_write_queries": 0,
   "provider_odds_requests_added": 0,
   "retroactive_pregame_signals_created": false,
