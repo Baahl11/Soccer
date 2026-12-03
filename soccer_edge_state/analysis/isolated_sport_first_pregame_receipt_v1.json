@@ -1,14 +1,14 @@
 {
   "status": "CAPTURED_RESEARCH_ONLY",
-  "generated_at_utc": "2026-12-03T07:07:22.908258+00:00",
+  "generated_at_utc": "2026-12-03T07:36:56.989925+00:00",
   "candidate_fixtures": 157,
-  "negative_cache_deferred_fixtures": 87,
+  "negative_cache_deferred_fixtures": 80,
   "negative_cache_policy": "SOURCE_MISSING_OR_SAMPLE_SMALL_8H_RETRY_NO_MODEL",
   "selection_policy": "NEAR_KICKOFF_THEN_UNTRIED_THEN_EXPIRED_RETRIES;DIVERSE_LEAGUES;NO_BETS",
-  "previously_negative_eligible": 0,
+  "previously_negative_eligible": 12,
   "attempted_fixtures": 18,
-  "new_frozen_pregame_models": 13,
-  "eligible_fixture_ids": 314,
+  "new_frozen_pregame_models": 4,
+  "eligible_fixture_ids": 320,
   "league_coverage_report": [
     {
       "league": "Liga Alef",
@@ -17,9 +17,9 @@
       "attempted": 1,
       "modeled_limited": 1,
       "missing_or_insufficient": 0,
-      "already_frozen": 4,
+      "already_frozen": 5,
       "deferred_due_to_missing_source": 1,
-      "unattempted": 8,
+      "unattempted": 7,
       "failure_reasons": {}
     },
     {
@@ -33,7 +33,7 @@
       "deferred_due_to_missing_source": 4,
       "unattempted": 8,
       "failure_reasons": {
-        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+        "AWAY_VERIFIED_SEASON_SPLITS_MISSING": 1
       }
     },
     {
@@ -52,27 +52,30 @@
       "league": "Division 2",
       "competition_id": 309,
       "eligible": 8,
-      "attempted": 1,
+      "attempted": 2,
       "modeled_limited": 0,
-      "missing_or_insufficient": 1,
+      "missing_or_insufficient": 2,
       "already_frozen": 0,
       "deferred_due_to_missing_source": 1,
-      "unattempted": 6,
+      "unattempted": 5,
       "failure_reasons": {
-        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1,
+        "AWAY_VERIFIED_SEASON_SPLITS_MISSING": 1
       }
     },
     {
       "league": "Cup",
       "competition_id": 665,
       "eligible": 8,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 8,
+      "deferred_due_to_missing_source": 7,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "Liga 3",
@@ -81,9 +84,9 @@
       "attempted": 1,
       "modeled_limited": 1,
       "missing_or_insufficient": 0,
-      "already_frozen": 2,
+      "already_frozen": 3,
       "deferred_due_to_missing_source": 0,
-      "unattempted": 5,
+      "unattempted": 4,
       "failure_reasons": {}
     },
     {
@@ -154,8 +157,8 @@
       "modeled_limited": 0,
       "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
-      "unattempted": 5,
+      "deferred_due_to_missing_source": 2,
+      "unattempted": 4,
       "failure_reasons": {
         "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
       }
@@ -164,13 +167,15 @@
       "league": "AFC Champions League Two",
       "competition_id": 18,
       "eligible": 6,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 6,
+      "deferred_due_to_missing_source": 5,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "Copa del Rey",
@@ -182,6 +187,18 @@
       "already_frozen": 0,
       "deferred_due_to_missing_source": 6,
       "unattempted": 0,
+      "failure_reasons": {}
+    },
+    {
+      "league": "Pro League",
+      "competition_id": 307,
+      "eligible": 6,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 3,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 3,
       "failure_reasons": {}
     },
     {
@@ -197,6 +214,18 @@
       "failure_reasons": {}
     },
     {
+      "league": "Iraqi League",
+      "competition_id": 542,
+      "eligible": 6,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 3,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 3,
+      "failure_reasons": {}
+    },
+    {
       "league": "Persian Gulf Pro League",
       "competition_id": 290,
       "eligible": 5,
@@ -209,27 +238,15 @@
       "failure_reasons": {}
     },
     {
-      "league": "Pro League",
-      "competition_id": 307,
-      "eligible": 5,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 3,
-      "deferred_due_to_missing_source": 0,
-      "unattempted": 2,
-      "failure_reasons": {}
-    },
-    {
       "league": "Erovnuli Liga 2",
       "competition_id": 326,
       "eligible": 5,
       "attempted": 1,
       "modeled_limited": 1,
       "missing_or_insufficient": 0,
-      "already_frozen": 1,
+      "already_frozen": 2,
       "deferred_due_to_missing_source": 0,
-      "unattempted": 3,
+      "unattempted": 2,
       "failure_reasons": {}
     },
     {
@@ -248,59 +265,77 @@
       "league": "Premier League",
       "competition_id": 390,
       "eligible": 5,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 3,
+      "deferred_due_to_missing_source": 2,
       "unattempted": 2,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
+      }
     },
     {
-      "league": "Iraqi League",
-      "competition_id": 542,
+      "league": "Professional League",
+      "competition_id": 406,
       "eligible": 5,
       "attempted": 0,
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 3,
-      "deferred_due_to_missing_source": 0,
-      "unattempted": 2,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 2,
+      "unattempted": 3,
       "failure_reasons": {}
     },
     {
       "league": "Türkiye Kupası",
       "competition_id": 206,
       "eligible": 4,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 4,
+      "deferred_due_to_missing_source": 3,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "Liga 1",
       "competition_id": 274,
       "eligible": 4,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 1,
+      "already_frozen": 2,
       "deferred_due_to_missing_source": 0,
       "unattempted": 2,
       "failure_reasons": {}
     },
     {
-      "league": "Professional League",
-      "competition_id": 406,
+      "league": "Pro League",
+      "competition_id": 301,
+      "eligible": 4,
+      "attempted": 1,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 1,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 1,
+      "unattempted": 2,
+      "failure_reasons": {
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
+      }
+    },
+    {
+      "league": "Stars League",
+      "competition_id": 305,
       "eligible": 4,
       "attempted": 0,
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 2,
+      "already_frozen": 1,
+      "deferred_due_to_missing_source": 1,
       "unattempted": 2,
       "failure_reasons": {}
     },
@@ -320,15 +355,13 @@
       "league": "Ligue 1",
       "competition_id": 424,
       "eligible": 4,
-      "attempted": 1,
+      "attempted": 0,
       "modeled_limited": 0,
-      "missing_or_insufficient": 1,
+      "missing_or_insufficient": 0,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 0,
+      "deferred_due_to_missing_source": 1,
       "unattempted": 3,
-      "failure_reasons": {
-        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
-      }
+      "failure_reasons": {}
     },
     {
       "league": "Premier League",
@@ -403,18 +436,6 @@
       "failure_reasons": {}
     },
     {
-      "league": "Pro League",
-      "competition_id": 301,
-      "eligible": 3,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 2,
-      "unattempted": 1,
-      "failure_reasons": {}
-    },
-    {
       "league": "Division 1",
       "competition_id": 303,
       "eligible": 3,
@@ -424,18 +445,6 @@
       "already_frozen": 0,
       "deferred_due_to_missing_source": 0,
       "unattempted": 3,
-      "failure_reasons": {}
-    },
-    {
-      "league": "Stars League",
-      "competition_id": 305,
-      "eligible": 3,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 1,
-      "deferred_due_to_missing_source": 1,
-      "unattempted": 1,
       "failure_reasons": {}
     },
     {
@@ -526,34 +535,38 @@
       "league": "League Cup Indonesia",
       "competition_id": 1250,
       "eligible": 3,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 3,
+      "deferred_due_to_missing_source": 2,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "Cup",
       "competition_id": 108,
       "eligible": 2,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 2,
+      "deferred_due_to_missing_source": 1,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "AWAY_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "First NL",
       "competition_id": 211,
       "eligible": 2,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 0,
+      "already_frozen": 1,
       "deferred_due_to_missing_source": 0,
       "unattempted": 1,
       "failure_reasons": {}
@@ -574,24 +587,22 @@
       "league": "Indian Super League",
       "competition_id": 323,
       "eligible": 2,
-      "attempted": 1,
+      "attempted": 0,
       "modeled_limited": 0,
-      "missing_or_insufficient": 1,
+      "missing_or_insufficient": 0,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 0,
+      "deferred_due_to_missing_source": 1,
       "unattempted": 1,
-      "failure_reasons": {
-        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
-      }
+      "failure_reasons": {}
     },
     {
       "league": "Erovnuli Liga",
       "competition_id": 327,
       "eligible": 2,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 1,
+      "already_frozen": 2,
       "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
@@ -600,13 +611,15 @@
       "league": "Persha Liga",
       "competition_id": 334,
       "eligible": 2,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 1,
-      "deferred_due_to_missing_source": 1,
+      "deferred_due_to_missing_source": 0,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
+      }
     },
     {
       "league": "Premier League",
@@ -636,10 +649,10 @@
       "league": "First League",
       "competition_id": 355,
       "eligible": 2,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 0,
+      "already_frozen": 1,
       "deferred_due_to_missing_source": 0,
       "unattempted": 1,
       "failure_reasons": {}
@@ -696,10 +709,10 @@
       "league": "Liga III - Serie 1",
       "competition_id": 784,
       "eligible": 2,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 0,
+      "already_frozen": 1,
       "deferred_due_to_missing_source": 0,
       "unattempted": 1,
       "failure_reasons": {}
@@ -759,9 +772,9 @@
       "attempted": 1,
       "modeled_limited": 1,
       "missing_or_insufficient": 0,
-      "already_frozen": 0,
+      "already_frozen": 1,
       "deferred_due_to_missing_source": 0,
-      "unattempted": 1,
+      "unattempted": 0,
       "failure_reasons": {}
     },
     {
@@ -1032,10 +1045,10 @@
       "league": "Thai League 1",
       "competition_id": 296,
       "eligible": 1,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 0,
+      "already_frozen": 1,
       "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
@@ -1044,10 +1057,10 @@
       "league": "Thai League 2",
       "competition_id": 297,
       "eligible": 1,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 0,
+      "already_frozen": 1,
       "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
@@ -1104,10 +1117,10 @@
       "league": "Second League",
       "competition_id": 356,
       "eligible": 1,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 0,
+      "already_frozen": 1,
       "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
@@ -1152,13 +1165,15 @@
       "league": "Super League",
       "competition_id": 400,
       "eligible": 1,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
+      "deferred_due_to_missing_source": 0,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
+      }
     },
     {
       "league": "National Soccer League",
@@ -1175,6 +1190,18 @@
     {
       "league": "Premyer Liqa",
       "competition_id": 419,
+      "eligible": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 1,
+      "failure_reasons": {}
+    },
+    {
+      "league": "Ligue 1",
+      "competition_id": 423,
       "eligible": 1,
       "attempted": 0,
       "modeled_limited": 0,
@@ -1272,13 +1299,15 @@
       "league": "National League",
       "competition_id": 588,
       "eligible": 1,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
+      "deferred_due_to_missing_source": 0,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
+      }
     },
     {
       "league": "Campionato Primavera - 1",
@@ -1308,10 +1337,10 @@
       "league": "Liga III - Serie 2",
       "competition_id": 785,
       "eligible": 1,
-      "attempted": 1,
-      "modeled_limited": 1,
+      "attempted": 0,
+      "modeled_limited": 0,
       "missing_or_insufficient": 0,
-      "already_frozen": 0,
+      "already_frozen": 1,
       "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
@@ -1365,44 +1394,89 @@
       "failure_reasons": {}
     }
   ],
-  "league_coverage_report_total_leagues": 112,
+  "league_coverage_report_total_leagues": 113,
   "league_coverage_report_truncated": false,
   "league_coverage_report_scope": "THIS_CAPTURE_TWO_DATE_WINDOW_ONLY",
   "season_split_cache_hits": 0,
   "season_split_cache_hits_from_original_frozen": 0,
   "season_split_cache_hits_same_capture": 0,
-  "season_split_cache_misses": 33,
-  "season_split_cache_new_entries": 7,
+  "season_split_cache_misses": 31,
+  "season_split_cache_new_entries": 3,
   "season_split_cache_new_public_cache_files_created": 0,
   "excluded": [
     {
-      "fixture_id": 1650724,
-      "status": "NOT_MODELED",
-      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
-    },
-    {
-      "fixture_id": 1651405,
-      "status": "NOT_MODELED",
-      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
-    },
-    {
-      "fixture_id": 1644941,
+      "fixture_id": 1634852,
       "status": "NOT_MODELED",
       "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
     },
     {
-      "fixture_id": 1642206,
+      "fixture_id": 1648397,
       "status": "NOT_MODELED",
       "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
     },
     {
-      "fixture_id": 1634450,
+      "fixture_id": 1581906,
       "status": "NOT_MODELED",
       "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1630421,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1649091,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1648203,
+      "status": "NOT_MODELED",
+      "reason": "AWAY_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1653379,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1630586,
+      "status": "NOT_MODELED",
+      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1634453,
+      "status": "NOT_MODELED",
+      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1642080,
+      "status": "NOT_MODELED",
+      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1643069,
+      "status": "NOT_MODELED",
+      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1650725,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1653000,
+      "status": "NOT_MODELED",
+      "reason": "AWAY_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1634451,
+      "status": "NOT_MODELED",
+      "reason": "AWAY_VERIFIED_SEASON_SPLITS_MISSING"
     }
   ],
-  "provider_requests_added": 35,
-  "daily_remaining_reported": 6871,
+  "provider_requests_added": 33,
+  "daily_remaining_reported": 6838,
   "postgres_write_queries": 0,
   "provider_odds_requests_added": 0,
   "retroactive_pregame_signals_created": false,
