@@ -1,14 +1,14 @@
 {
-  "status": "NO_NEW_VALID_PREGAME_MODELS",
-  "generated_at_utc": "2026-12-03T19:53:51.561454+00:00",
-  "candidate_fixtures": 7,
-  "negative_cache_deferred_fixtures": 115,
+  "status": "CAPTURED_RESEARCH_ONLY",
+  "generated_at_utc": "2026-12-03T20:29:40.729079+00:00",
+  "candidate_fixtures": 11,
+  "negative_cache_deferred_fixtures": 113,
   "negative_cache_policy": "SOURCE_MISSING_OR_SAMPLE_SMALL_8H_RETRY_NO_MODEL",
   "selection_policy": "NEAR_KICKOFF_THEN_UNTRIED_THEN_EXPIRED_RETRIES;DIVERSE_LEAGUES;NO_BETS",
-  "previously_negative_eligible": 7,
-  "attempted_fixtures": 7,
-  "new_frozen_pregame_models": 0,
-  "eligible_fixture_ids": 350,
+  "previously_negative_eligible": 9,
+  "attempted_fixtures": 11,
+  "new_frozen_pregame_models": 1,
+  "eligible_fixture_ids": 349,
   "league_coverage_report": [
     {
       "league": "Friendlies Women",
@@ -21,7 +21,7 @@
       "deferred_due_to_missing_source": 15,
       "unattempted": 0,
       "failure_reasons": {
-        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
       }
     },
     {
@@ -52,13 +52,15 @@
       "league": "Ligue 2",
       "competition_id": 187,
       "eligible": 7,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 1,
-      "deferred_due_to_missing_source": 6,
+      "deferred_due_to_missing_source": 5,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
+      }
     },
     {
       "league": "Liga 3",
@@ -174,15 +176,13 @@
       "league": "LFA First Division",
       "competition_id": 760,
       "eligible": 5,
-      "attempted": 1,
+      "attempted": 0,
       "modeled_limited": 0,
-      "missing_or_insufficient": 1,
+      "missing_or_insufficient": 0,
       "already_frozen": 2,
-      "deferred_due_to_missing_source": 2,
+      "deferred_due_to_missing_source": 3,
       "unattempted": 0,
-      "failure_reasons": {
-        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
-      }
+      "failure_reasons": {}
     },
     {
       "league": "Second League",
@@ -255,7 +255,7 @@
       "deferred_due_to_missing_source": 3,
       "unattempted": 0,
       "failure_reasons": {
-        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+        "AWAY_VERIFIED_SEASON_SPLITS_MISSING": 1
       }
     },
     {
@@ -274,20 +274,6 @@
       "league": "Premier League",
       "competition_id": 584,
       "eligible": 4,
-      "attempted": 1,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 1,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 3,
-      "unattempted": 0,
-      "failure_reasons": {
-        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
-      }
-    },
-    {
-      "league": "World Cup - U17",
-      "competition_id": 587,
-      "eligible": 4,
       "attempted": 0,
       "modeled_limited": 0,
       "missing_or_insufficient": 0,
@@ -295,6 +281,20 @@
       "deferred_due_to_missing_source": 4,
       "unattempted": 0,
       "failure_reasons": {}
+    },
+    {
+      "league": "World Cup - U17",
+      "competition_id": 587,
+      "eligible": 4,
+      "attempted": 1,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 1,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 3,
+      "unattempted": 0,
+      "failure_reasons": {
+        "AWAY_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "Pro League",
@@ -432,13 +432,15 @@
       "league": "Professional League",
       "competition_id": 406,
       "eligible": 3,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 3,
+      "deferred_due_to_missing_source": 2,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
+      }
     },
     {
       "league": "Tercera División RFEF - Group 9",
@@ -561,6 +563,18 @@
       "failure_reasons": {}
     },
     {
+      "league": "J1 League",
+      "competition_id": 98,
+      "eligible": 2,
+      "attempted": 1,
+      "modeled_limited": 1,
+      "missing_or_insufficient": 0,
+      "already_frozen": 1,
+      "deferred_due_to_missing_source": 0,
+      "unattempted": 0,
+      "failure_reasons": {}
+    },
+    {
       "league": "Ekstraklasa",
       "competition_id": 106,
       "eligible": 2,
@@ -672,13 +686,15 @@
       "league": "Indian Super League",
       "competition_id": 323,
       "eligible": 2,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 2,
+      "deferred_due_to_missing_source": 1,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "Erovnuli Liga",
@@ -744,32 +760,6 @@
       "league": "Premier League",
       "competition_id": 390,
       "eligible": 2,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 2,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
-      "league": "Sudani Premier League",
-      "competition_id": 402,
-      "eligible": 2,
-      "attempted": 1,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 1,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
-      "unattempted": 0,
-      "failure_reasons": {
-        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
-      }
-    },
-    {
-      "league": "National Soccer League",
-      "competition_id": 405,
-      "eligible": 2,
       "attempted": 1,
       "modeled_limited": 0,
       "missing_or_insufficient": 1,
@@ -779,6 +769,30 @@
       "failure_reasons": {
         "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
       }
+    },
+    {
+      "league": "Sudani Premier League",
+      "competition_id": 402,
+      "eligible": 2,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 2,
+      "unattempted": 0,
+      "failure_reasons": {}
+    },
+    {
+      "league": "National Soccer League",
+      "competition_id": 405,
+      "eligible": 2,
+      "attempted": 0,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 0,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 2,
+      "unattempted": 0,
+      "failure_reasons": {}
     },
     {
       "league": "Championship",
@@ -923,6 +937,20 @@
       "deferred_due_to_missing_source": 0,
       "unattempted": 0,
       "failure_reasons": {}
+    },
+    {
+      "league": "Australian Championship",
+      "competition_id": 1202,
+      "eligible": 2,
+      "attempted": 1,
+      "modeled_limited": 0,
+      "missing_or_insufficient": 1,
+      "already_frozen": 0,
+      "deferred_due_to_missing_source": 1,
+      "unattempted": 0,
+      "failure_reasons": {
+        "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE": 1
+      }
     },
     {
       "league": "Pro League U23",
@@ -1071,18 +1099,6 @@
     {
       "league": "Segunda Liga",
       "competition_id": 95,
-      "eligible": 1,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 1,
-      "deferred_due_to_missing_source": 0,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
-      "league": "J1 League",
-      "competition_id": 98,
       "eligible": 1,
       "attempted": 0,
       "modeled_limited": 0,
@@ -1309,18 +1325,6 @@
       "failure_reasons": {}
     },
     {
-      "league": "Copa Chile",
-      "competition_id": 267,
-      "eligible": 1,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 1,
-      "deferred_due_to_missing_source": 0,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
       "league": "Primera División",
       "competition_id": 268,
       "eligible": 1,
@@ -1455,18 +1459,6 @@
     {
       "league": "Druha Liga",
       "competition_id": 336,
-      "eligible": 1,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 1,
-      "deferred_due_to_missing_source": 0,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
-      "league": "Liga Nacional",
-      "competition_id": 339,
       "eligible": 1,
       "attempted": 0,
       "modeled_limited": 0,
@@ -1708,13 +1700,15 @@
       "league": "Coppa",
       "competition_id": 486,
       "eligible": 1,
-      "attempted": 0,
+      "attempted": 1,
       "modeled_limited": 0,
-      "missing_or_insufficient": 0,
+      "missing_or_insufficient": 1,
       "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
+      "deferred_due_to_missing_source": 0,
       "unattempted": 0,
-      "failure_reasons": {}
+      "failure_reasons": {
+        "HOME_VERIFIED_SEASON_SPLITS_MISSING": 1
+      }
     },
     {
       "league": "U19 Bundesliga",
@@ -1921,30 +1915,6 @@
       "failure_reasons": {}
     },
     {
-      "league": "Liga MX U21",
-      "competition_id": 1200,
-      "eligible": 1,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 1,
-      "deferred_due_to_missing_source": 0,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
-      "league": "Australian Championship",
-      "competition_id": 1202,
-      "eligible": 1,
-      "attempted": 0,
-      "modeled_limited": 0,
-      "missing_or_insufficient": 0,
-      "already_frozen": 0,
-      "deferred_due_to_missing_source": 1,
-      "unattempted": 0,
-      "failure_reasons": {}
-    },
-    {
       "league": "U19 league",
       "competition_id": 1240,
       "eligible": 1,
@@ -1957,54 +1927,69 @@
       "failure_reasons": {}
     }
   ],
-  "league_coverage_report_total_leagues": 161,
+  "league_coverage_report_total_leagues": 158,
   "league_coverage_report_truncated": false,
   "league_coverage_report_scope": "THIS_CAPTURE_TWO_DATE_WINDOW_ONLY",
   "season_split_cache_hits": 0,
   "season_split_cache_hits_from_original_frozen": 0,
   "season_split_cache_hits_same_capture": 0,
-  "season_split_cache_misses": 10,
-  "season_split_cache_new_entries": 0,
+  "season_split_cache_misses": 20,
+  "season_split_cache_new_entries": 1,
   "season_split_cache_new_public_cache_files_created": 0,
   "excluded": [
     {
-      "fixture_id": 1644943,
-      "status": "NOT_MODELED",
-      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
-    },
-    {
-      "fixture_id": 1645714,
+      "fixture_id": 1653364,
       "status": "NOT_MODELED",
       "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
     },
     {
-      "fixture_id": 1651407,
+      "fixture_id": 1644944,
       "status": "NOT_MODELED",
-      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
+      "reason": "AWAY_VERIFIED_SEASON_SPLITS_MISSING"
     },
     {
-      "fixture_id": 1653258,
-      "status": "NOT_MODELED",
-      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
-    },
-    {
-      "fixture_id": 1654035,
+      "fixture_id": 1645715,
       "status": "NOT_MODELED",
       "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
     },
     {
-      "fixture_id": 1649295,
+      "fixture_id": 1653469,
+      "status": "NOT_MODELED",
+      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1642085,
+      "status": "NOT_MODELED",
+      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1642207,
       "status": "NOT_MODELED",
       "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
     },
     {
-      "fixture_id": 1632552,
+      "fixture_id": 1653325,
       "status": "NOT_MODELED",
       "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1653774,
+      "status": "NOT_MODELED",
+      "reason": "AWAY_VERIFIED_SEASON_SPLITS_MISSING"
+    },
+    {
+      "fixture_id": 1642137,
+      "status": "NOT_MODELED",
+      "reason": "INSUFFICIENT_VERIFIED_HOME_AWAY_SPLIT_SAMPLE"
+    },
+    {
+      "fixture_id": 1598800,
+      "status": "NOT_MODELED",
+      "reason": "HOME_VERIFIED_SEASON_SPLITS_MISSING"
     }
   ],
-  "provider_requests_added": 12,
-  "daily_remaining_reported": 5479,
+  "provider_requests_added": 22,
+  "daily_remaining_reported": 5457,
   "postgres_write_queries": 0,
   "provider_odds_requests_added": 0,
   "retroactive_pregame_signals_created": false,
