@@ -108,7 +108,7 @@ jobs:
             --search '"FE11 universal official slate collection failed" in:title' \
             --json number --jq '.[0].number // ""')
           if [ -z "$number" ]; then
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body \
+            gh issue create --title "$title" --repo "$GITHUB_REPOSITORY" --body \
               "The isolated OIDC official-all-eligible FE11 collection failed its real-source/DB proof. No fake rows or bets may be created. Inspect Render cgroup guard, quota, auth and immutable source joins. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           else
             echo "Tracked in existing incident #$number"
