@@ -198,6 +198,18 @@ class OfficialProvider:
         self.calls += 1
         if len(raw) > MAX_SOURCE_SIZE:
             raise RuntimeError("OFFICIAL_SPORT_RESPONSE_TOO_LARGE")
+        # API-Football may return HTTP 200 with an access error and zero quota.
+        # Classify provider errors before quota/response validation, but never
+        # trust the payload or relax the reserve for a failed request.
+        payload = json.loads(raw)
+        if not isinstance(payload, dict):
+            raise RuntimeError("UNVERIFIED_OFFICIAL_SPORT_RESPONSE")
+        errors = payload.get("errors")
+        if errors:
+            access = errors.get("access", "") if isinstance(errors, dict) else ""
+            if isinstance(access, str) and "account is suspended" in access.lower():
+                raise RuntimeError("API_FOOTBALL_ACCOUNT_SUSPENDED")
+            raise RuntimeError("API_FOOTBALL_RETURNED_ERRORS")
         try:
             remaining = int(quota_raw)
         except (ValueError, TypeError):
@@ -205,11 +217,8 @@ class OfficialProvider:
         if remaining < MIN_DAILY_REMAINING:
             raise RuntimeError("PROVIDER_DAILY_QUOTA_BELOW_RESERVE")
         self.remaining = remaining if self.remaining is None else min(remaining, self.remaining)
-        payload = json.loads(raw)
-        if not isinstance(payload, dict) or not isinstance(payload.get("response"), (list, dict)):
+        if not isinstance(payload.get("response"), (list, dict)):
             raise RuntimeError("UNVERIFIED_OFFICIAL_SPORT_RESPONSE")
-        if payload.get("errors"):
-            raise RuntimeError("API_FOOTBALL_RETURNED_ERRORS")
         return payload
 
 
@@ -622,6 +631,53 @@ def capture(provider, model, model_sha: str, existing: list[dict[str, Any]], *,
 
 
 def self_test(model_path: Path):
+    from unittest.mock import patch
+
+    class MockResponse:
+        def __init__(self, payload, remaining):
+            self.raw = json.dumps(payload).encode()
+            self.headers = {"x-ratelimit-requests-remaining": remaining}
+        def __enter__(self):
+            return self
+        def __exit__(self, *exc):
+            return False
+        def read(self, size):
+            return self.raw[:size]
+
+    for payload, remaining, expected in (
+        ({"errors": {"access": "Your account is suspended"}, "response": []},
+         "0", "API_FOOTBALL_ACCOUNT_SUSPENDED"),
+        ({"errors": {"access": "Your account is suspended"}, "response": []},
+         None, "API_FOOTBALL_ACCOUNT_SUSPENDED"),
+        ({"errors": {"other": "invalid"}, "response": []}, "0",
+         "API_FOOTBALL_RETURNED_ERRORS"),
+        ({"errors": [], "response": []}, "0",
+         "PROVIDER_DAILY_QUOTA_BELOW_RESERVE"),
+        ({"errors": [], "response": []}, None,
+         "PROVIDER_DAILY_QUOTA_NOT_VERIFIED"),
+    ):
+        probe = OfficialProvider("offline-test-key")
+        with patch("urllib.request.urlopen", return_value=MockResponse(payload, remaining)):
+            try:
+                probe.get("fixtures", {})
+            except RuntimeError as exc:
+                assert str(exc) == expected
+            else:
+                raise AssertionError("Rejected provider response was accepted")
+        assert probe.calls == 1
+        assert probe.remaining is None
+    probe = OfficialProvider("offline-test-key")
+    with patch("urllib.request.urlopen", return_value=MockResponse({"errors": [], "response": []}, "1500")):
+        assert probe.get("fixtures", {})["response"] == []
+        assert probe.remaining == 1500
+        try:
+            probe.get("fixtures", {})
+        except RuntimeError as exc:
+            assert str(exc) == "PROVIDER_DAILY_QUOTA_RESERVE"
+        else:
+            raise AssertionError("Quota reserve bypassed")
+        assert probe.calls == 1
+
     model = _load_canonical_model(model_path)
     now = datetime(2026, 11, 9, 18, tzinfo=timezone.utc)
     fixture = {

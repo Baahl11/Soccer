@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import urllib.parse
 import urllib.request
 import urllib.error
@@ -51,12 +52,32 @@ def origin_attestation(repo: Path, row: dict):
     if (type(fid) is not int or fid <= 0 or not captured or not kickoff
             or not captured <= kickoff-timedelta(minutes=45)):
         raise ValueError("SOURCE_ASOF_NOT_VERIFIED")
-    needle='"fixture_id": '+str(fid)
+    # Limit the history walk to commits that can possibly attest this row.
+    # A full-history pickaxe (-S fixture_id) repeatedly diffed the growing JSONL
+    # and timed out; it also missed replacement rows with the same fixture ID.
+    earliest=captured-timedelta(minutes=5)
     history=_git(repo,"log","--reverse","--format=%H|%cI",
-                 "-S",needle,"--",RELATIVE).splitlines()
+                 "--since-as-filter="+earliest.isoformat(),
+                 "--until="+kickoff.isoformat(),"--",RELATIVE).splitlines()
     if not history or len(history)>MAX_HISTORY_COMMITS:
         raise ValueError("ORIGINAL_PREGAME_COMMIT_NOT_FOUND_OR_UNBOUNDED")
     target=_canonical(row)
+
+    def contains_exact(sha):
+        # A missing path in a parent is legitimate (initial registry commit).
+        # Other git failures propagate so no unverified proof can be admitted.
+        if not _git(repo,"ls-tree",sha,"--",RELATIVE).strip():
+            return False
+        source=_git(repo,"show",f"{sha}:{RELATIVE}")
+        for data in source.splitlines():
+            try:
+                prior=json.loads(data)
+            except ValueError:
+                continue
+            if isinstance(prior,dict) and prior.get("fixture_id")==fid and _canonical(prior)==target:
+                return True
+        return False
+
     first=None
     for line in history:
         try:
@@ -64,28 +85,21 @@ def origin_attestation(repo: Path, row: dict):
             commit_time=_utc(utc)
         except ValueError:
             continue
-        if commit_time is None:
+        if commit_time is None or not earliest <= commit_time <= kickoff:
             continue
-        try:
-            source=_git(repo,"show",f"{sha}:{RELATIVE}")
-        except subprocess.CalledProcessError:
+        if not contains_exact(sha):
             continue
-        for data in source.splitlines():
-            if not data or needle not in data:
-                continue
-            try:
-                prior=json.loads(data)
-            except ValueError:
-                continue
-            if isinstance(prior,dict) and prior.get("fixture_id")==fid and _canonical(prior)==target:
-                first=(sha,commit_time)
-                break
-        if first:
-            break
+        # A row inherited from a pre-window parent is not a newly recorded
+        # pregame observation. Require an actual introduction in this window.
+        parents=_git(repo,"show","-s","--format=%P",sha).split()
+        if any(contains_exact(parent) for parent in parents):
+            raise ValueError("ORIGINAL_GIT_COMMIT_NOT_PREGAME")
+        first=(sha,commit_time)
+        break
     if first is None:
         raise ValueError("MATCHING_FROZEN_SOURCE_NOT_IN_GIT_HISTORY")
     sha,when=first
-    if when > kickoff or when < captured-timedelta(minutes=5):
+    if when > kickoff or when < earliest:
         raise ValueError("ORIGINAL_GIT_COMMIT_NOT_PREGAME")
     return {"fixture_id":fid,"source_at":captured.isoformat(),
             "first_recorded_commit":sha,"first_recorded_at":when.isoformat(),
@@ -232,6 +246,39 @@ def self_test():
     assert _utc("2026-11-10T10:00:00Z")<_utc(example["kickoff"])
     assert not _utc("2026-11-10T10:00:00")
     assert MAX_BATCH<=16 and MAX_BODY<=250000 and MAX_BATCHES_PER_RUN<=4
+    # Real temporary Git history: a same-fixture replacement, a row introduced
+    # after kickoff and a row inherited from before the allowed window.
+    with tempfile.TemporaryDirectory() as tmp:
+        repo=Path(tmp)
+        _git(repo,"init","-q")
+        path=repo/RELATIVE
+        path.parent.mkdir(parents=True,exist_ok=True)
+        _git(repo,"config","user.name","Offline test")
+        _git(repo,"config","user.email","offline@example.invalid")
+
+        def commit(rows, when):
+            path.write_text("".join(json.dumps(r,sort_keys=True)+"\n" for r in rows),encoding="utf-8")
+            _git(repo,"add",RELATIVE)
+            env={**os.environ,"GIT_AUTHOR_DATE":when,"GIT_COMMITTER_DATE":when}
+            subprocess.run(["git","-C",str(repo),"commit","-qm","offline fixture"],env=env,check=True,timeout=15)
+            return _git(repo,"rev-parse","HEAD").strip()
+
+        def reject(row):
+            try:
+                origin_attestation(repo,row)
+            except ValueError:
+                return
+            raise AssertionError("Non-pregame source was admitted")
+
+        inherited={**example,"fixture_id":43}
+        previous={**example,"raw":{"a":0.1}}
+        commit([previous,inherited],"2026-11-10T09:40:00Z")
+        verified=commit([example,inherited],"2026-11-10T10:05:00Z")
+        assert origin_attestation(repo,example)["first_recorded_commit"]==verified
+        reject(inherited)
+        late={**example,"fixture_id":44}
+        commit([example,inherited,late],"2026-11-10T11:10:00Z")
+        reject(late)
     print("SOCCER_FROZEN_PG_GIT_ASOF_PROVENANCE_SELF_TEST_PASS")
 
 
