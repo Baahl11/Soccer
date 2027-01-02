@@ -5,6 +5,30 @@ import re
 from typing import Any
 
 MODEL_VERSION = "SOCCER EDGE ENGINE v1.0"
+
+try:
+    from mcp_gateway.family_promotion_gate_v1 import family_gate, paper_classification
+except Exception:  # pragma: no cover - fail closed if the gate module is unavailable
+    def family_gate(family, *, executable_quote_verified=False, registry=None):  # type: ignore
+        return {
+            "family": str(family or ""),
+            "state": "RESEARCH",
+            "evidence_status": "GATE_MODULE_UNAVAILABLE",
+            "evidence_source": "",
+            "paper_promoted": False,
+            "paper_scope": None,
+            "paper_promotion": {"approved": False},
+            "production_promotion_allowed": False,
+            "commercial_bet_eligible": False,
+            "stake_units": 0.0,
+            "executable_quote_verified": bool(executable_quote_verified),
+            "production_blockers": ["FAMILY_PROMOTION_GATE_UNAVAILABLE"],
+            "gate_version": "UNAVAILABLE_FAIL_CLOSED",
+        }
+
+    def paper_classification(classification, gate):  # type: ignore
+        return "WATCH" if classification in {"BET", "LEAN"} else classification
+
 PROJECTION_MODEL = "GOAL_RATE_POISSON_LIMITED_v0.1"
 
 SIDE_THRESHOLDS = {"B": 3.0, "A": 5.0, "S": 7.5}
@@ -258,7 +282,51 @@ def _market_family(name: str) -> str | None:
         return "BTTS"
     if "goals over/under" in n or n in {"over/under", "goals over under"}:
         return "TOTAL"
+    if _team_total_role(name):
+        return "TEAM_TOTALS"
     return None
+
+
+_TEAM_TOTAL_NON_GOAL_TOKENS = (
+    "corner", "card", "booking", "yellow", "red card", "shot", "offside",
+    "throw in", "throw-in", "foul", "save", "tackle", "goal kick",
+    "first half", "1st half", "second half", "2nd half",
+)
+
+
+def _team_total_role(name: str) -> str | None:
+    """Detect FT team-goal totals markets without fixture context.
+
+    Mirrors the strict labels admitted by team_totals_intelligence
+    (API-Football bet ids 16/17, "Total - Home" / "Total - Away") plus
+    explicit "<home|away> team total goals" style names. Derivative
+    markets (corners, cards, halves, shots...) are never admitted.
+    """
+    n = (name or "").strip().lower()
+    if any(token in n for token in _TEAM_TOTAL_NON_GOAL_TOKENS):
+        return None
+    if n in {"total - home", "total home"}:
+        return "HOME"
+    if n in {"total - away", "total away"}:
+        return "AWAY"
+    if "goal" not in n:
+        return None
+    home_hit = any(t in n for t in ("home team", "home total", "team home", "home goals"))
+    away_hit = any(t in n for t in ("away team", "away total", "team away", "away goals"))
+    if ("team total" in n or "total goals" in n or "team goals" in n) and home_hit != away_hit:
+        return "HOME" if home_hit else "AWAY"
+    return None
+
+
+def _poisson_over(lam: float | None, line: float | None) -> float | None:
+    """P(goals > line) for a Poisson rate; half-goal lines only (v1)."""
+    if lam is None or line is None or lam <= 0:
+        return None
+    if abs((line * 2) - round(line * 2)) > 1e-8 or int(round(line * 2)) % 2 == 0:
+        return None
+    threshold = int(math.floor(line)) + 1
+    cdf = sum(math.exp(-lam) * (lam ** k) / math.factorial(k) for k in range(threshold))
+    return max(0.0, min(1.0, 1.0 - cdf))
 
 
 def _selection_key(selection: str) -> tuple[str | None, float | None]:
@@ -357,6 +425,7 @@ def evaluate_market(raw: dict[str, Any], market: Any, coverage: dict[str, Any], 
         family = _market_family(row.get("market") or "")
         if not family:
             continue
+        team_role = _team_total_role(row.get("market") or "") if family == "TEAM_TOTALS" else None
         parsed: dict[str, float] = {}
         lines: dict[str, float | None] = {}
         for v in row.get("values") or []:
@@ -379,6 +448,18 @@ def evaluate_market(raw: dict[str, Any], market: Any, coverage: dict[str, Any], 
             if fair:
                 for sel in ("yes", "no"):
                     candidates.append((sel, "GOALS", None, parsed[sel], fair))
+        elif family == "TEAM_TOTALS":
+            lam = raw.get("raw_home_goal_rate") if team_role == "HOME" else raw.get("raw_away_goal_rate") if team_role == "AWAY" else None
+            if lam is not None:
+                tt_thresholds = sorted({line for line in lines.values() if line is not None})
+                for line in tt_thresholds:
+                    ok = f"over:{line:g}"
+                    uk = f"under:{line:g}"
+                    if ok in parsed and uk in parsed:
+                        fair = _fair_probs({"over": parsed[ok], "under": parsed[uk]})
+                        if fair and _poisson_over(_num(lam), line) is not None:
+                            candidates.append(("over", "GOALS", line, parsed[ok], fair))
+                            candidates.append(("under", "GOALS", line, parsed[uk], fair))
         elif family == "TOTAL":
             thresholds = sorted({line for line in lines.values() if line is not None})
             for line in thresholds:
@@ -396,6 +477,13 @@ def evaluate_market(raw: dict[str, Any], market: Any, coverage: dict[str, Any], 
                 fair_p = fair[selection]
             elif family == "BTTS":
                 raw_p = raw["raw_btts_yes_prob"] if selection == "yes" else 1.0 - raw["raw_btts_yes_prob"]
+                fair_p = fair[selection]
+            elif family == "TEAM_TOTALS":
+                lam = raw.get("raw_home_goal_rate") if team_role == "HOME" else raw.get("raw_away_goal_rate")
+                over_p = _poisson_over(_num(lam), float(line)) if line is not None else None
+                if over_p is None:
+                    continue
+                raw_p = over_p if selection == "over" else 1.0 - over_p
                 fair_p = fair[selection]
             else:
                 over_p = _over_prob(total_dist, float(line))
@@ -433,17 +521,33 @@ def evaluate_market(raw: dict[str, Any], market: Any, coverage: dict[str, Any], 
             else:
                 reasons.append("No positive market edge after shrinkage.")
 
+            gate = family_gate(family)
             if classification == "BET" and tier in {"S", "A"}:
-                classification = "WATCH"
-                reasons.append("Tier A/S blocked until advanced-metric layer is verified; automated model is limited goal-rate baseline.")
+                if gate["paper_promoted"]:
+                    # Real-money Tier A/S stays blocked (advanced-metric
+                    # layer NOT VERIFIED), but a paper-promoted family keeps
+                    # the signal so the gate below can map it to PAPER_BET.
+                    reasons.append("Tier A/S real-money blocked until advanced-metric layer is verified; paper-promoted family keeps paper signal only.")
+                else:
+                    classification = "WATCH"
+                    reasons.append("Tier A/S blocked until advanced-metric layer is verified; automated model is limited goal-rate baseline.")
 
-            # API-Football /odds offers are a provider proxy, not an independently
-            # verified executable bookmaker betslip. Never promote limited sport
-            # model + proxy price to BET or LEAN, regardless of theoretical edge.
+            # Per-family promotion gate (family_promotion_gate_v1). The
+            # API-Football /odds price is still a provider proxy, never an
+            # independently verified executable quote, so a real-money BET
+            # or LEAN remains impossible here and stake stays 0.0. What
+            # changed: the flattening is no longer unconditional. A family
+            # whose evidence gate is fully passed and which has been
+            # paper-promoted keeps its signal as PAPER_BET / PAPER_LEAN
+            # (paper tracking and settlement only); every other family
+            # keeps the historical flattening to WATCH with both reasons.
             if classification in {"BET", "LEAN"}:
-                classification = "WATCH"
+                classification = paper_classification(classification, gate)
+                if gate["paper_promoted"]:
+                    reasons.append("FAMILY_PAPER_PROMOTED_EVIDENCE_GATE_PASSED_PAPER_ONLY_STAKE_0")
             reasons.append("DIRECT_EXECUTABLE_BOOKMAKER_QUOTE_NOT_VERIFIED")
-            reasons.append("INDEPENDENT_FAMILY_OOS_AND_SETTLEMENT_GATE_NOT_PROMOTED")
+            if not gate["paper_promoted"]:
+                reasons.append("INDEPENDENT_FAMILY_OOS_AND_SETTLEMENT_GATE_NOT_PROMOTED")
             stake = 0.0
 
             decisions.append({
@@ -468,12 +572,17 @@ def evaluate_market(raw: dict[str, Any], market: Any, coverage: dict[str, Any], 
                 "stake_units": stake,
                 "quote_evidence_type": "API_FOOTBALL_PROVIDER_PROXY_NOT_EXECUTABLE",
                 "commercial_bet_eligible": False,
-                "family_oos_verified": False,
+                "family_oos_verified": bool(gate["paper_promoted"]),
+                "family_promotion_state": gate["state"],
+                "family_promotion_evidence_status": gate["evidence_status"],
+                "paper_promoted": bool(gate["paper_promoted"]),
+                "production_promotion_allowed": False,
+                "team_role": team_role,
                 "discrepancy_recheck": discrepancy,
                 "reasons": reasons,
             })
 
-    rank = {"BET": 4, "WATCH": 3, "LEAN": 2, "PASS": 1}
+    rank = {"BET": 5, "PAPER_BET": 4, "WATCH": 3, "PAPER_LEAN": 2, "LEAN": 2, "PASS": 1}
     decisions.sort(key=lambda d: (rank.get(d["classification"], 0), d.get("prob_edge_pp") or -999, d.get("estimated_ev") or -999), reverse=True)
     best = decisions[0] if decisions else None
     return {
@@ -483,7 +592,8 @@ def evaluate_market(raw: dict[str, Any], market: Any, coverage: dict[str, Any], 
         "advanced_metrics": "NOT VERIFIED",
         "market_verification_status": "DIRECT_EXECUTABLE_QUOTE_NOT_VERIFIED",
         "bet_eligible": False,
-        "automated_tier_cap": "NONE; WATCH until executable price and per-family OOS",
+        "paper_signal_eligible": any(d.get("paper_promoted") for d in decisions),
+        "automated_tier_cap": "REAL-MONEY NONE; PAPER_BET/PAPER_LEAN only for paper-promoted families (family_promotion_gate_v1)",
         "best_decision": best,
         "decisions": decisions[:20],
         "decision_count": len(decisions),

@@ -8,6 +8,26 @@ from typing import Any
 SCHEMA_VERSION = "1.0.0"
 SUPPORTED_LINES = (0.5, 1.5, 2.5)
 
+try:
+    from mcp_gateway.family_promotion_gate_v1 import family_gate as _family_gate
+except Exception:  # pragma: no cover - fail closed if the gate module is unavailable
+    def _family_gate(family, *, executable_quote_verified=False, registry=None):  # type: ignore
+        return {
+            "family": str(family or ""),
+            "state": "RESEARCH",
+            "evidence_status": "GATE_MODULE_UNAVAILABLE",
+            "evidence_source": "",
+            "paper_promoted": False,
+            "paper_scope": None,
+            "paper_promotion": {"approved": False},
+            "production_promotion_allowed": False,
+            "commercial_bet_eligible": False,
+            "stake_units": 0.0,
+            "executable_quote_verified": bool(executable_quote_verified),
+            "production_blockers": ["FAMILY_PROMOTION_GATE_UNAVAILABLE"],
+            "gate_version": "UNAVAILABLE_FAIL_CLOSED",
+        }
+
 
 def _num(value: Any) -> float | None:
     try:
@@ -109,6 +129,9 @@ def _fair_pair(over_price: float, under_price: float) -> tuple[float, float]:
     ui = 1.0 / under_price
     total = oi + ui
     return oi / total, ui / total
+
+
+_TT_GATE = _family_gate("TEAM_TOTALS")
 
 
 def _observed_rows(event: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -223,6 +246,16 @@ def _observed_rows(event: dict[str, Any]) -> tuple[list[dict[str, Any]], list[di
                     "decision_weight": 0.0,
                     "classification": "RESEARCH_ONLY",
                     "promotion_block": "TEAM_TOTALS_NOT_OOS_CALIBRATED_OR_PRODUCTION_APPROVED",
+                    # Per-family promotion gate (family_promotion_gate_v1):
+                    # TEAM_TOTALS passed its full evidence gate (v4_019,
+                    # OOS_REVIEW_ELIGIBLE), so its rows are also emitted as
+                    # paper signals. Money fields above stay untouched:
+                    # actionable False, decision_weight 0.0, stake 0.
+                    "paper_promoted": bool(_TT_GATE["paper_promoted"]),
+                    "paper_classification": "PAPER_SIGNAL" if _TT_GATE["paper_promoted"] else "RESEARCH_ONLY",
+                    "family_promotion_state": _TT_GATE["state"],
+                    "family_promotion_evidence_status": _TT_GATE["evidence_status"],
+                    "production_promotion_allowed": False,
                 })
 
     supported.sort(
@@ -279,6 +312,7 @@ def build(event: dict[str, Any]) -> dict[str, Any]:
         "observed_exact_market_count": len(observed),
         "unsupported_observed_rows": unsupported,
         "supported_lines": list(SUPPORTED_LINES),
+        "promotion_gate": _TT_GATE,
         "actionable": False,
         "decision_weight": 0.0,
         "production_status": "RESEARCH_ONLY_NOT_ACTIONABLE",
